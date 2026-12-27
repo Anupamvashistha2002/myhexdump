@@ -13,7 +13,7 @@ int main(int argc,char* argv[])
     FILE *fp=fopen(argv[1],"rb");
     if(fp==NULL)
     {
-        printf("Could not open the file \n");
+        perror("fopen failed\n");
         return 1;
 
     }
@@ -25,7 +25,7 @@ int main(int argc,char* argv[])
     {
         if(ferror(fp))
         {
-            printf("Error reading the file \n");
+            perror("fread failed");
             fclose(fp);
             return 1;
 
@@ -41,6 +41,7 @@ int main(int argc,char* argv[])
 
     }
     printf("   ");
+    printf("|");
     for(size_t i=0;i<bytes_read;i++)
     {
         if(isprint(buffer[i]))
@@ -51,6 +52,7 @@ int main(int argc,char* argv[])
             printf(".");
         }
     }
+    printf("|");
     offset+=bytes_read;
 
     printf("\n");
