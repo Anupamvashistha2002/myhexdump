@@ -23,15 +23,24 @@ int main(int argc,char* argv[])
     size_t bytes_read=fread(buffer,1,16,fp);
     if(bytes_read==0)
     {
+        if(ferror(fp))
+        {
+            printf("Error reading the file \n");
+            fclose(fp);
+            return 1;
+
+        }
         break;
     }
      printf("%08zx ",offset);
     for(size_t i=0;i<bytes_read;i++)
     {
+
         
         printf("%02x ",buffer[i]);
 
     }
+    printf("   ");
     for(size_t i=0;i<bytes_read;i++)
     {
         if(isprint(buffer[i]))
