@@ -17,14 +17,21 @@ int main(int argc,char* argv[])
 
     }
     unsigned char buffer[16];
+    while(1){
     size_t bytes_read=fread(buffer,1,16,fp);
-    printf("Bytes read: %zu\n",bytes_read);
+    if(bytes_read==0)
+    {
+        break;
+    }
+
     for(size_t i=0;i<bytes_read;i++)
     {
-        printf("%02x",buffer[i]);
+        printf("%02x ",buffer[i]);
 
     }
+
     printf("\n");
+}
     fclose(fp);
     return 0;
 
