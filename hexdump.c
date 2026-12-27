@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<ctype.h>
 
 int main(int argc,char* argv[])
 {
@@ -17,18 +18,31 @@ int main(int argc,char* argv[])
 
     }
     unsigned char buffer[16];
+    size_t offset=0;
     while(1){
     size_t bytes_read=fread(buffer,1,16,fp);
     if(bytes_read==0)
     {
         break;
     }
-
+     printf("%08zx ",offset);
     for(size_t i=0;i<bytes_read;i++)
     {
+        
         printf("%02x ",buffer[i]);
 
     }
+    for(size_t i=0;i<bytes_read;i++)
+    {
+        if(isprint(buffer[i]))
+        {
+            printf("%c",buffer[i]);//printable hai
+        }
+        else{
+            printf(".");
+        }
+    }
+    offset+=bytes_read;
 
     printf("\n");
 }
